@@ -1,17 +1,17 @@
 {
- "run_at": "2026-11-30T09:06:58+09:00",
+ "run_at": "2026-11-30T17:10:47+09:00",
  "sources": {
   "hn_front": {
    "ok": true,
-   "got": 31,
-   "new": 18,
-   "sec": 0.2
+   "got": 30,
+   "new": 13,
+   "sec": 0.3
   },
   "hn_show": {
    "ok": true,
    "got": 50,
-   "new": 31,
-   "sec": 0.3
+   "new": 24,
+   "sec": 0.4
   },
   "hn_ask": {
    "ok": true,
@@ -22,97 +22,97 @@
   "lobsters": {
    "ok": true,
    "got": 25,
-   "new": 7,
-   "sec": 0.4
+   "new": 2,
+   "sec": 0.5
   },
   "gh_trending": {
    "ok": true,
    "got": 16,
    "new": 0,
-   "sec": 1.5
+   "sec": 1.6
   },
   "gh_trending_python": {
    "ok": true,
    "got": 23,
    "new": 0,
-   "sec": 1.7
+   "sec": 1.5
   },
   "rel_vllm": {
    "ok": true,
    "got": 10,
    "new": 0,
-   "sec": 1.5
+   "sec": 1.1
   },
   "rel_llamacpp": {
    "ok": true,
    "got": 10,
    "new": 5,
-   "sec": 1.0
+   "sec": 0.8
   },
   "rel_sglang": {
    "ok": true,
    "got": 10,
    "new": 0,
-   "sec": 3.7
+   "sec": 3.3
   },
   "rel_ollama": {
    "ok": true,
    "got": 10,
    "new": 0,
-   "sec": 0.5
+   "sec": 0.4
   },
   "rel_pytorch": {
    "ok": true,
    "got": 10,
-   "new": 1,
-   "sec": 1.7
+   "new": 10,
+   "sec": 1.5
   },
   "rel_trtllm": {
    "ok": true,
    "got": 10,
    "new": 0,
-   "sec": 2.5
+   "sec": 2.3
   },
   "hf_models": {
+   "ok": true,
+   "got": 50,
+   "new": 50,
+   "sec": 0.1
+  },
+  "arxiv_cl": {
+   "ok": true,
+   "got": 80,
+   "new": 80,
+   "sec": 0.3
+  },
+  "arxiv_dc": {
    "ok": true,
    "got": 50,
    "new": 49,
    "sec": 0.1
   },
-  "arxiv_cl": {
-   "ok": true,
-   "got": 0,
-   "new": 0,
-   "sec": 0.1
-  },
-  "arxiv_dc": {
-   "ok": true,
-   "got": 0,
-   "new": 0,
-   "sec": 0.0
-  },
   "arxiv_pf": {
    "ok": true,
-   "got": 0,
-   "new": 0,
-   "sec": 0.1
+   "got": 8,
+   "new": 5,
+   "sec": 0.0
   },
   "devto_ai": {
    "ok": true,
    "got": 30,
-   "new": 23,
+   "new": 27,
    "sec": 0.1
   },
   "devto_python": {
    "ok": true,
    "got": 30,
-   "new": 22,
-   "sec": 0.1
+   "new": 25,
+   "sec": 0.2
   },
   "vllm_discuss": {
    "ok": true,
    "got": 30,
-   "new": 0,
+   "new": 1,
    "sec": 0.3
   },
   "so_vllm": {
@@ -131,7 +131,7 @@
    "ok": true,
    "got": 30,
    "new": 0,
-   "sec": 0.2
+   "sec": 0.1
   },
   "so_cuda": {
    "ok": true,
@@ -147,69 +147,69 @@
   },
   "gh_issues_vllm": {
    "ok": true,
-   "got": 7,
-   "new": 5,
-   "sec": 0.8
+   "got": 9,
+   "new": 7,
+   "sec": 0.7
   },
   "gh_issues_llamacpp": {
    "ok": true,
-   "got": 17,
-   "new": 6,
-   "sec": 0.8
+   "got": 20,
+   "new": 8,
+   "sec": 0.6
   },
   "producthunt": {
    "ok": true,
    "got": 50,
-   "new": 0,
+   "new": 25,
    "sec": 0.1
   },
   "freelancer_rss": {
    "ok": true,
    "got": 20,
-   "new": 3,
-   "sec": 0.2
+   "new": 9,
+   "sec": 0.3
   },
   "zenn": {
    "ok": true,
    "got": 20,
-   "new": 3,
+   "new": 8,
    "sec": 0.1
   },
   "qiita": {
    "ok": true,
    "got": 50,
    "new": 50,
-   "sec": 1.4
+   "sec": 1.0
   },
   "hatena_it": {
    "ok": true,
    "got": 30,
-   "new": 10,
-   "sec": 0.2
+   "new": 23,
+   "sec": 0.4
   },
   "nhk_main": {
    "ok": true,
    "got": 7,
-   "new": 4,
-   "sec": 0.7
+   "new": 7,
+   "sec": 0.8
   },
   "nhk_biz": {
    "ok": true,
    "got": 80,
-   "new": 2,
-   "sec": 0.1
+   "new": 5,
+   "sec": 0.2
   },
   "gtrends_jp": {
    "ok": true,
    "got": 10,
    "new": 0,
-   "sec": 0.2
+   "sec": 0.3
   },
   "gtrends_us": {
    "ok": true,
    "got": 10,
    "new": 0,
-   "sec": 0.2
+   "sec": 0.1
   },
   "openai_news": {
    "ok": true,
@@ -224,5 +224,5 @@
    "sec": 0.2
   }
  },
- "new_total": 247
+ "new_total": 441
 }
