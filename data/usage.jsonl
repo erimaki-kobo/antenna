@@ -22,3 +22,4 @@
 {"day": "2026-11-29", "model": "claude-haiku-5-5", "items": 501, "calls": 34, "in": 91973, "out": 92773, "usd": 0.055584}
 {"day": "2026-11-30", "model": "claude-haiku-5-5", "items": 484, "calls": 33, "in": 87479, "out": 89809, "usd": 0.053652}
 {"day": "2026-12-01", "model": "claude-haiku-5-5", "items": 383, "calls": 26, "in": 70578, "out": 73077, "usd": 0.043596}
+{"day": "2026-12-03", "model": "claude-haiku-5-5", "items": 583, "calls": 39, "in": 110246, "out": 116419, "usd": 0.069234}
