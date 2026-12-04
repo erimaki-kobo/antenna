@@ -1,0 +1,60 @@
+name: tick
+
+# GitHub delivers `schedule` events to this account late or not at all (hourly crons ran about once a
+# day from 2026-11-26). This workflow is a clock that does not depend on them: each run starts whatever
+# is due with workflow_dispatch, then starts the next tick. The job waits in the `tick` environment
+# (Settings > Environments > tick > Wait timer: 55 minutes), which spaces the ticks without holding a
+# runner. If the wait timer is not set, the run finishes at once and does NOT start the next tick, so
+# the chain can never spin. The cron below only restarts a chain that broke.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "7 */4 * * *"
+
+permissions:
+  actions: write
+  contents: read
+
+concurrency:
+  group: tick
+  cancel-in-progress: false
+
+jobs:
+  tick:
+    runs-on: ubuntu-latest
+    environment: tick
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+      REPO: ${{ github.repository }}
+      RUN_ID: ${{ github.run_id }}
+    steps:
+      - name: Start what is due
+        run: |
+          set -u
+          last_age() {
+            t=$(gh api "repos/$REPO/actions/workflows/$1/runs?per_page=1" --jq '.workflow_runs[0].created_at // empty')
+            if [ -z "$t" ]; then echo 999999; else echo $(( $(date +%s) - $(date -d "$t" +%s) )); fi
+          }
+          start() { gh api -X POST "repos/$REPO/actions/workflows/$1/dispatches" -f ref=main && echo "started $1"; }
+          # digest: once after each 21:40 UTC (06:40 JST). collect: every 3 hours.
+          # The two share a concurrency group, so only one of them is started per tick.
+          now=$(date -u +%s); b=$(date -u -d "today 21:40" +%s)
+          if [ "$now" -lt "$b" ]; then b=$(( b - 86400 )); fi
+          t=$(gh api "repos/$REPO/actions/workflows/digest.yml/runs?per_page=1" --jq '.workflow_runs[0].created_at // "1970-01-01T00:00:00Z"')
+          if [ "$(date -d "$t" +%s)" -lt "$b" ]; then start digest.yml
+          elif [ "$(last_age collect.yml)" -ge 10200 ]; then start collect.yml; fi
+
+      - name: Start the next tick
+        run: |
+          set -u
+          created=$(gh api "repos/$REPO/actions/runs/$RUN_ID" --jq .created_at)
+          age=$(( $(date +%s) - $(date -d "$created" +%s) ))
+          others=$(gh api "repos/$REPO/actions/workflows/tick.yml/runs?per_page=30" --jq "[.workflow_runs[] | select(.status != \"completed\" and .id != $RUN_ID)] | length")
+          if [ "$age" -lt 3000 ]; then
+            echo "::notice::no wait timer in effect (this run is ${age}s old); the next tick is not started"
+          elif [ "$others" -gt 0 ]; then
+            echo "::notice::another tick is already waiting ($others); the next tick is not started"
+          else
+            gh api -X POST "repos/$REPO/actions/workflows/tick.yml/dispatches" -f ref=main && echo "started the next tick"
+          fi
