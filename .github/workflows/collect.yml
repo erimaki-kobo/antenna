@@ -2,8 +2,7 @@ name: collect
 # アンテナ①：3時間ごとに情報源を取って data/ に貯める
 
 on:
-  schedule:
-    - cron: "17 */3 * * *"   # UTC。日本時間 2:17, 5:17, 8:17, ...
+  # Started by tick.yml (GitHub's schedule events arrive late or not at all for this account).
   workflow_dispatch: {}
 
 concurrency:

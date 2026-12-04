@@ -2,8 +2,7 @@ name: digest
 # アンテナ②：毎朝、直近24時間を Claude API で採点して digest/ と docs/ を書き、Pages に出す
 
 on:
-  schedule:
-    - cron: "40 21 * * *"   # UTC 21:40 = 日本時間 6:40
+  # Started by tick.yml (GitHub's schedule events arrive late or not at all for this account).
   workflow_dispatch:
     inputs:
       dry:
